@@ -1,70 +1,34 @@
-# Getting Started with Create React App
+# The Little Library: Admin Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The admin dashboard for the portfolio. It uses the **same Supabase project** as the portfolio website ("Jana's Library").
 
-## Available Scripts
+## Run it
 
-In the project directory, you can run:
+```
+npm install
+npm start        # opens http://localhost:3001
+```
 
-### `npm start`
+(The portfolio website runs on http://localhost:3000, the dashboard on 3001, so both can run together.)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What is inside
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Part | Where |
+|---|---|
+| Supabase connection (URL + publishable key) | `src/lib/supabase.js` |
+| Login state, session, admin check | `src/context/AuthContext.jsx` |
+| Protected routes | `src/components/ProtectedRoute.jsx`, `src/App.js` |
+| Sidebar + top bar | `src/components/Layout.jsx` |
+| Overview with statistics | `src/pages/Overview.jsx` |
+| Projects (list, add, edit, delete, picture upload) | `src/pages/Projects.jsx`, `src/pages/ProjectForm.jsx` |
+| Categories, Technologies, Education, Experience, Skills, Achievements | `src/pages/simplePages.jsx` (all use `src/components/CrudPage.jsx`) |
+| Messages inbox | `src/pages/Messages.jsx` |
+| Profile + change password | `src/pages/Settings.jsx` |
+| Colours and layout | `src/index.css` |
 
-### `npm test`
+## Security
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+* Login is Supabase Auth (email + password). There is no public sign-up; admin accounts are created in the Supabase dashboard (Authentication > Users) and then added to the `admins` table.
+* Row Level Security is on for every table. Visitors can only read published content (and send a contact message). Only users listed in `admins` can add, edit or delete.
+* The secret `service_role` key is never used here. Only the publishable key is in the code.
+* Do not write passwords in this repository.
